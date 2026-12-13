@@ -1204,7 +1204,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
       <div class="section-label reveal">Stay Informed</div>
       <h2 class="section-title reveal reveal-delay-1">Join the Draft List</h2>
       <p class="reveal reveal-delay-2">Get occasional updates from this unofficial supporter site: new developments on a possible 2028 run, and ways to help make the case. We will not sell or share your information.</p>
-      <form id="signup-form" class="signup-form reveal" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" novalidate>
+      <form id="signup-form" class="signup-form reveal" method="POST" action="https://formspree.io/f/xkjbrzpj" novalidate>
         <label class="sr-only" for="su-name">Name</label>
         <input type="text" id="su-name" name="name" placeholder="Name" autocomplete="name"/>
         <label class="sr-only" for="su-email">Email address</label>
@@ -1476,7 +1476,6 @@ document.querySelectorAll('#mobile-menu a').forEach(a => {
     const email = f.email.value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.textContent = 'Please enter a valid email address.'; return; }
     if (f.phone.value.trim() && !f.sms_consent.checked) { st.textContent = 'To get texts, please check the text-message consent box, or clear the phone field.'; return; }
-    if (f.action.includes('YOUR_FORM_ID')) { st.textContent = 'Signup is not configured yet.'; return; }
     st.textContent = 'Sending…';
     try {
       const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
