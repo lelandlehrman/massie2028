@@ -6,6 +6,9 @@
 <meta name="description" content="Draft Thomas Massie 2028 — An unofficial supporter site. Massie lost his May 2026 primary, has filed 2028 paperwork, and says he has not ruled out a run for president."/>
 <meta property="og:title" content="Draft Thomas Massie 2028" />
 <meta property="og:description" content="An unofficial supporter site. Massie has not ruled out a 2028 run for president." />
+<link rel="canonical" href="https://massie2028.us/" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0B1D3A" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://massie2028.us/" />
 <meta property="og:site_name" content="Draft Thomas Massie 2028" />
@@ -319,7 +322,7 @@ button { cursor: pointer; font-family: inherit; }
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 1.1rem; font-weight: 600;
   letter-spacing: 0.2em; text-transform: uppercase;
-  color: rgba(255,255,255,0.7); margin-top: 0.25rem;
+  color: rgba(255,255,255,0.92); margin-top: 0.25rem;
 }
 
 /* ── Section base ─────────────────────────────── */
@@ -506,7 +509,7 @@ blockquote::before {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 1.1rem; font-weight: 600;
   letter-spacing: 0.3em; text-transform: uppercase;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255,255,255,0.9);
   position: relative; z-index: 1;
 }
 
@@ -581,7 +584,7 @@ blockquote::before {
 }
 .donate-btn:hover { background: var(--red2); transform: translateY(-1px); }
 .donate-note {
-  font-size: 1.1rem; color: rgba(255,255,255,0.6);
+  font-size: 1.1rem; color: rgba(255,255,255,0.82);
   line-height: 1.8;
 }
 .donate-divider {
@@ -631,7 +634,7 @@ footer {
   font-size: 1.05rem; color: rgba(255,255,255,0.75);
   line-height: 1.8; font-weight: 300; max-width: 260px;
 }
-.footer-col h4 {
+.footer-col h3 {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 1.1rem; font-weight: 700;
   letter-spacing: 0.25em; text-transform: uppercase;
@@ -652,7 +655,7 @@ footer {
   flex-wrap: wrap; gap: 0.75rem;
 }
 .footer-bottom p {
-  font-size: 1.1rem; color: rgba(255,255,255,0.6);
+  font-size: 1.1rem; color: rgba(255,255,255,0.78);
   font-weight: 300; line-height: 1.7;
 }
 .social-links { display: flex; gap: 0.75rem; }
@@ -823,11 +826,21 @@ body.banner-closed #top-banner { display: none; }
 .news-meta { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.4rem; }
 .news-title { font-size: 1.1rem; line-height: 1.35; margin-bottom: 0.6rem; }
 .news-more { display: block; margin-top: 0.75rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, .issue-card:focus-visible {
+  outline: 3px solid var(--gold2); outline-offset: 3px;
+}
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 300; background: var(--gold); color: var(--navy); padding: 0.75rem 1rem; font-weight: 700; }
+.skip-link:focus { left: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this site official?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is an unofficial site run independently by supporters. It is not operated, authorized, or paid for by Thomas Massie, his campaign, or any committee. Donations are made only on his official page."}}, {"@type": "Question", "name": "Will he run for president?", "acceptedAnswer": {"@type": "Answer", "text": "Massie has said he has not ruled out a 2028 run, and he filed 2028 paperwork in May 2026. He has not announced a campaign. His House term ends in January 2027."}}, {"@type": "Question", "name": "Would he run as a Republican or an independent?", "acceptedAnswer": {"@type": "Answer", "text": "He has not said. Massie has not announced whether he would seek a party nomination or run as an independent."}}]}</script>
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to main content</a>
 <!-- TOP BANNER -->
 <div id="top-banner">
   <a href="https://www.wkyt.com/2026/12/12/outgoing-kentucky-congressman-says-he-has-not-ruled-out-run-white-house/" target="_blank" rel="noopener">Latest (Dec 13, 2026): Massie says he has not ruled out a 2028 run</a>
@@ -845,14 +858,14 @@ body.banner-closed #top-banner { display: none; }
     <li><a href="#donate">Donate</a></li>
     <li><a href="#join" class="nav-cta">Join the Draft</a></li>
   </ul>
-  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu" aria-controls="mobile-menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
 <!-- MOBILE MENU -->
 <div id="mobile-menu">
-  <button class="close-btn" onclick="toggleMenu()">&#x2715;</button>
+  <button class="close-btn" onclick="toggleMenu()" aria-label="Close menu">&#x2715;</button>
   <a href="#timeline" onclick="toggleMenu()">2026</a>
   <a href="#news" onclick="toggleMenu()">In the News</a>
   <a href="#about" onclick="toggleMenu()">About</a>
@@ -862,6 +875,7 @@ body.banner-closed #top-banner { display: none; }
   <a href="#join" class="btn-red" onclick="toggleMenu()">Join the Draft</a>
 </div>
 
+<main id="main">
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
@@ -932,48 +946,48 @@ body.banner-closed #top-banner { display: none; }
     <div class="timeline">
       <div class="tl-item reveal">
         <div class="tl-date">Apr 30</div>
-        <div class="tl-title">PRIME Act in House-passed Farm Bill</div>
+        <h3 class="tl-title">PRIME Act in House-passed Farm Bill</h3>
         <p class="tl-desc">Massie&rsquo;s PRIME Act pilot program is included in H.R. 7567, the Farm Bill passed by the full House.</p>
         <a class="tl-link" href="https://massie.house.gov/news/documentsingle.aspx?DocumentID=395821" target="_blank" rel="noopener">Press release &rarr;</a>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">May 19</div>
-        <div class="tl-title">Primary loss</div>
+        <h3 class="tl-title">Primary loss</h3>
         <p class="tl-desc">Ed Gallrein defeats Massie in the KY-4 Republican primary, 54.9&ndash;45.1, in the most expensive House primary ever ($30M+).</p>
         <a class="tl-link" href="https://www.cnbc.com/2026/05/20/kentucky-primary-trump-massie-gallrein.html" target="_blank" rel="noopener">CNBC &rarr;</a>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">May 25&ndash;26</div>
-        <div class="tl-title">Files for 2028</div>
+        <h3 class="tl-title">Files for 2028</h3>
         <p class="tl-desc">&ldquo;I will not rule anything out,&rdquo; Massie says after filing 2028 paperwork, keeping his political options open.</p>
         <a class="tl-link" href="https://www.wuky.org/wuky-news/2026-05-26/i-will-not-rule-anything-out-massie-files-for-2028-and-keeps-his-political-options-open" target="_blank" rel="noopener">WUKY &rarr;</a>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">July</div>
-        <div class="tl-title">Epstein Files Transparency Act II introduced</div>
+        <h3 class="tl-title">Epstein Files Transparency Act II introduced</h3>
         <p class="tl-desc">Massie and Rep. Ro Khanna introduce H.R. 185 to enforce the original Epstein Files Transparency Act.</p>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">Nov 11</div>
-        <div class="tl-title">Discharge petition hits 218</div>
+        <h3 class="tl-title">Discharge petition hits 218</h3>
         <p class="tl-desc">The petition to force a House vote on the second Epstein files bill reaches the required 218 signatures.</p>
         <a class="tl-link" href="https://www.axios.com/2026/11/11/massie-epstein-files-second-vote" target="_blank" rel="noopener">Axios &rarr;</a>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">Dec 1</div>
-        <div class="tl-title">House passes EFTA II, 419&ndash;4</div>
+        <h3 class="tl-title">House passes EFTA II, 419&ndash;4</h3>
         <p class="tl-desc">H.R. 185 passes the House under suspension of the rules, as amended.</p>
         <a class="tl-link" href="https://clerk.house.gov/evs/2026/roll333" target="_blank" rel="noopener">House Clerk, Roll Call 333 &rarr;</a>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">Early Dec</div>
-        <div class="tl-title">AI &amp; encryption warning</div>
+        <h3 class="tl-title">AI &amp; encryption warning</h3>
         <p class="tl-desc">Massie warns it is &ldquo;inevitable&rdquo; that AI could expose governments&rsquo; secret encryption backdoors.</p>
         <a class="tl-link" href="https://www.benzinga.com/markets/tech/26/12/63905416/thomas-massie-warns-it-is-inevitable-that-ai-could-expose-governments-secret-encryption-backdoors" target="_blank" rel="noopener">Benzinga &rarr;</a>
       </div>
       <div class="tl-item reveal">
         <div class="tl-date">Dec 9&ndash;13</div>
-        <div class="tl-title">2028 door stays open; FISA 702 fight</div>
+        <h3 class="tl-title">2028 door stays open; FISA 702 fight</h3>
         <p class="tl-desc">Massie says he has not ruled out a White House run, and feuds with the FBI and Director Kash Patel over a warrant requirement for FISA Section 702.</p>
         <a class="tl-link" href="https://www.wkyt.com/2026/12/12/outgoing-kentucky-congressman-says-he-has-not-ruled-out-run-white-house/" target="_blank" rel="noopener">WKYT &rarr;</a>
       </div>
@@ -1052,70 +1066,70 @@ body.banner-closed #top-banner { display: none; }
     <div class="issues-grid">
       <div class="issue-card reveal">
         <div class="issue-num">01</div>
-        <div class="issue-title">Constitutional Fidelity</div>
+        <h3 class="issue-title">Constitutional Fidelity</h3>
         <p class="issue-desc">Supporters point to his emphasis on the Constitution&rsquo;s original text and meaning: no emergency exceptions, no &ldquo;just this once.&rdquo; The rule of law applies to everyone, including Congress.</p>
         <a class="src" href="https://www.congress.gov/member/thomas-massie/M001184" target="_blank" rel="noopener">Source &rarr;</a>
       </div>
       <div class="issue-card reveal reveal-delay-1">
         <div class="issue-num">02</div>
-        <div class="issue-title">Fiscal Responsibility</div>
+        <h3 class="issue-title">Fiscal Responsibility</h3>
         <p class="issue-desc">Massie was one of two House Republicans to vote against the 2025 reconciliation bill (&ldquo;One Big Beautiful Bill&rdquo;), citing its effect on the national debt.</p>
         <a class="src" href="https://www.foxnews.com/politics/2-lone-republicans-vote-against-trumps-big-beautiful-bill-heads-presidents-desk" target="_blank" rel="noopener">Source &rarr;</a>
       </div>
       <div class="issue-card reveal reveal-delay-2">
         <div class="issue-num">03</div>
-        <div class="issue-title">Second Amendment</div>
+        <h3 class="issue-title">Second Amendment</h3>
         <p class="issue-desc">Massie has repeatedly introduced bills to repeal the federal Gun-Free School Zones Act, most recently the Safe Students Act (H.R. 5066, introduced Aug. 2025).</p>
         <a class="src" href="https://www.congress.gov/119/bills/hr5066/BILLS-119hr5066ih.htm" target="_blank" rel="noopener">Source &rarr;</a>
       </div>
       <div class="issue-card reveal">
         <div class="issue-num">04</div>
-        <div class="issue-title">Non-Interventionism</div>
+        <h3 class="issue-title">Non-Interventionism</h3>
         <p class="issue-desc">Supporters point to his skepticism of foreign military interventions and foreign aid. See the voting record page for specific votes.</p>
         <a class="src" href="votes.html">Source &rarr;</a>
       </div>
       <div class="issue-card reveal reveal-delay-1">
         <div class="issue-num">05</div>
-        <div class="issue-title">Sound Money &amp; Audit the Fed</div>
+        <h3 class="issue-title">Sound Money &amp; Audit the Fed</h3>
         <p class="issue-desc">Inflation is a hidden tax, and supporters point to his backing of Audit the Fed legislation. See Congress.gov for his sponsorships and cosponsorships.</p>
         <a class="src" href="https://www.congress.gov/member/thomas-massie/M001184" target="_blank" rel="noopener">Source &rarr;</a>
       </div>
       <div class="issue-card reveal reveal-delay-2">
         <div class="issue-num">06</div>
-        <div class="issue-title">Privacy &amp; Civil Liberties</div>
+        <h3 class="issue-title">Privacy &amp; Civil Liberties</h3>
         <p class="issue-desc">Massie opposes warrantless surveillance of Americans. He introduced the Surveillance Accountability Act (H.R. 8470, with Rep. Lauren Boebert) to require warrants for government searches, and is in a public dispute with the FBI and Director Kash Patel over a warrant requirement for FISA 702.</p>
         <a class="src" href="https://massie.house.gov/news/documentsingle.aspx?DocumentID=395818" target="_blank" rel="noopener">Source &rarr;</a>
       </div>
       <div class="issue-card reveal">
         <div class="issue-num">07</div>
-        <div class="issue-title">Agricultural Freedom</div>
+        <h3 class="issue-title">Agricultural Freedom</h3>
         <p class="issue-desc">American farmers are over-regulated and under-protected. Massie supports the right to farm, the right to sell raw milk, and the right of families to produce food without government interference.</p>
       </div>
       <div class="issue-card reveal reveal-delay-1">
         <div class="issue-num">08</div>
-        <div class="issue-title">Limited Government</div>
+        <h3 class="issue-title">Limited Government</h3>
         <p class="issue-desc">The federal government has grown far beyond its constitutional mandate. Massie believes in returning power to the states and to the people — exactly as the 10th Amendment requires.</p>
       </div>
       <div class="issue-card reveal reveal-delay-2">
         <div class="issue-num">09</div>
-        <div class="issue-title">Border Security &amp; Sovereignty</div>
+        <h3 class="issue-title">Border Security &amp; Sovereignty</h3>
         <p class="issue-desc">A nation without borders is no nation at all. Massie believes in enforcing existing immigration law, securing the border, and restoring the rule of law — without amnesty or open-borders policy.</p>
       </div>
       <div class="issue-card reveal">
         <div class="issue-num">10</div>
-        <div class="issue-title">Free Speech &amp; Big Tech</div>
+        <h3 class="issue-title">Free Speech &amp; Big Tech</h3>
         <p class="issue-desc">The First Amendment protects Americans from government censorship, and supporters point to his opposition to federal pressure on online speech.</p>
         <a class="src" href="https://www.congress.gov/member/thomas-massie/M001184" target="_blank" rel="noopener">Source &rarr;</a>
       </div>
       <div class="issue-card reveal reveal-delay-1">
         <div class="issue-num">11</div>
-        <div class="issue-title">Transparency &amp; Accountability</div>
+        <h3 class="issue-title">Transparency &amp; Accountability</h3>
         <p class="issue-desc">Massie and Rep. Ro Khanna led the Epstein Files Transparency Act (House vote 427&ndash;1 in 2025). A second bill, H.R. 185, passed the House 419&ndash;4 on Dec. 1, 2026.</p>
         <a class="src" href="https://clerk.house.gov/evs/2026/roll333" target="_blank" rel="noopener">Source &rarr;</a>
       </div>
       <div class="issue-card reveal reveal-delay-2">
         <div class="issue-num">12</div>
-        <div class="issue-title">Digital Privacy &amp; Encryption</div>
+        <h3 class="issue-title">Digital Privacy &amp; Encryption</h3>
         <p class="issue-desc">Massie has warned that AI could expose governments&rsquo; secret encryption backdoors, and backs requiring warrants for government searches (H.R. 8470).</p>
         <a class="src" href="https://www.benzinga.com/markets/tech/26/12/63905416/thomas-massie-warns-it-is-inevitable-that-ai-could-expose-governments-secret-encryption-backdoors" target="_blank" rel="noopener">Source &rarr;</a>
       </div>
@@ -1247,26 +1261,26 @@ body.banner-closed #top-banner { display: none; }
     <h2 class="section-title reveal reveal-delay-1">From <em>His Office</em></h2>
     <div class="issues-grid" style="margin-top:1.5rem;">
 
-      <div class="issue-card reveal" onclick="window.open('https://massie.house.gov/news/documentsingle.aspx?DocumentID=395822','_blank')" style="cursor:pointer;">
+      <a class="issue-card reveal" href="https://massie.house.gov/news/documentsingle.aspx?DocumentID=395822" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;">
         <div class="issue-num" style="font-size:1rem;color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.4rem;">May 1, 2026</div>
-        <div class="issue-title" style="font-size:1rem;line-height:1.35;margin-bottom:0.6rem;">Massie &amp; Gluesenkamp Perez Introduce Bipartisan Bill to End Capital Gains Taxes on Family Farms</div>
+        <h3 class="issue-title" style="font-size:1rem;line-height:1.35;margin-bottom:0.6rem;">Massie &amp; Gluesenkamp Perez Introduce Bipartisan Bill to End Capital Gains Taxes on Family Farms</h3>
         <p class="issue-desc" style="font-size:1.05rem;">H.R. 8591 removes capital gains taxes on the sale or exchange of a farm between family members — protecting generational agriculture from forced sales.</p>
         <div style="margin-top:0.75rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);opacity:0.8;">Read Press Release →</div>
-      </div>
+      </a>
 
-      <div class="issue-card reveal reveal-delay-1" onclick="window.open('https://massie.house.gov/news/documentsingle.aspx?DocumentID=395821','_blank')" style="cursor:pointer;">
+      <a class="issue-card reveal reveal-delay-1" href="https://massie.house.gov/news/documentsingle.aspx?DocumentID=395821" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;">
         <div class="issue-num" style="font-size:1rem;color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.4rem;">April 30, 2026</div>
-        <div class="issue-title" style="font-size:1rem;line-height:1.35;margin-bottom:0.6rem;">Massie's PRIME Act Included in House-Passed Farm Bill</div>
+        <h3 class="issue-title" style="font-size:1rem;line-height:1.35;margin-bottom:0.6rem;">Massie's PRIME Act Included in House-Passed Farm Bill</h3>
         <p class="issue-desc" style="font-size:1.05rem;">The Processing Revival and Intrastate Meat Exemption Act pilot program is included in H.R. 7567, passed by the full House — a major win for small farms and food freedom.</p>
         <div style="margin-top:0.75rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);opacity:0.8;">Read Press Release →</div>
-      </div>
+      </a>
 
-      <div class="issue-card reveal reveal-delay-2" onclick="window.open('https://massie.house.gov/news/documentsingle.aspx?DocumentID=395818','_blank')" style="cursor:pointer;">
+      <a class="issue-card reveal reveal-delay-2" href="https://massie.house.gov/news/documentsingle.aspx?DocumentID=395818" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;">
         <div class="issue-num" style="font-size:1rem;color:var(--gold);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.4rem;">April 23, 2026</div>
-        <div class="issue-title" style="font-size:1rem;line-height:1.35;margin-bottom:0.6rem;">Massie &amp; Boebert Introduce "Surveillance Accountability Act" Requiring Warrants for Gov't Searches</div>
+        <h3 class="issue-title" style="font-size:1rem;line-height:1.35;margin-bottom:0.6rem;">Massie &amp; Boebert Introduce "Surveillance Accountability Act" Requiring Warrants for Gov't Searches</h3>
         <p class="issue-desc" style="font-size:1.05rem;">H.R. 8470 requires government-initiated searches to be conducted with a warrant based on probable cause, as required by the Fourth Amendment.</p>
         <div style="margin-top:0.75rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);opacity:0.8;">Read Press Release →</div>
-      </div>
+      </a>
 
     </div>
     <div class="reveal" style="text-align:center;margin-top:1.5rem;">
@@ -1365,6 +1379,7 @@ body.banner-closed #top-banner { display: none; }
   </div>
 </section>
 
+</main>
 <div class="gold-divider"></div>
 
 <!-- FOOTER -->
@@ -1380,7 +1395,7 @@ body.banner-closed #top-banner { display: none; }
 
       </div>
       <div class="footer-col">
-        <h4>Explore</h4>
+        <h3>Explore</h3>
         <ul>
           <li><a href="#timeline">2026 Timeline</a></li>
           <li><a href="#about">About Thomas</a></li>
@@ -1389,10 +1404,11 @@ body.banner-closed #top-banner { display: none; }
           <li><a href="#donate">Official Donation Page</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#about-site">About This Site</a></li>
+          <li><a href="votes.html">Voting Record Details</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
           <li><a href="mailto:info@massie2028.now">info@massie2028.now</a></li>
         </ul>

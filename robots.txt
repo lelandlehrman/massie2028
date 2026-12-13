@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://massie2028.us/sitemap.xml
