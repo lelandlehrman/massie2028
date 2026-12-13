@@ -816,7 +816,11 @@ body.banner-closed #top-banner { display: none; }
 .src { display: inline-block; margin-top: 0.6rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
 .src:hover, .src:focus-visible { text-decoration: underline; }
+.faq-item { border-bottom: 1px solid rgba(255,255,255,0.15); padding: 1rem 0; }
+.faq-item summary { cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.faq-item p { margin-top: 0.6rem; color: var(--muted); font-weight: 300; line-height: 1.75; }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this site official?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is an unofficial site run independently by supporters. It is not operated, authorized, or paid for by Thomas Massie, his campaign, or any committee. Donations are made only on his official page."}}, {"@type": "Question", "name": "Will he run for president?", "acceptedAnswer": {"@type": "Answer", "text": "Massie has said he has not ruled out a 2028 run, and he filed 2028 paperwork in May 2026. He has not announced a campaign. His House term ends in January 2027."}}, {"@type": "Question", "name": "Would he run as a Republican or an independent?", "acceptedAnswer": {"@type": "Answer", "text": "He has not said. Massie has not announced whether he would seek a party nomination or run as an independent."}}]}</script>
 </head>
 <body>
 
@@ -1309,6 +1313,28 @@ body.banner-closed #top-banner { display: none; }
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-label reveal">Questions</div>
+    <h2 class="section-title reveal reveal-delay-1">Frequently Asked <em>Questions</em></h2>
+    <div style="max-width:760px;margin-top:1.25rem;">
+      <details class="faq-item reveal">
+        <summary>Is this site official?</summary>
+        <p>No. This is an unofficial site run independently by supporters. It is not operated, authorized, or paid for by Thomas Massie, his campaign, or any committee. Donations are made only on his official page.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Will he run for president?</summary>
+        <p>Massie has said he has not ruled out a 2028 run, and he filed 2028 paperwork in May 2026. He has not announced a campaign. His House term ends in January 2027.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Would he run as a Republican or an independent?</summary>
+        <p>He has not said. Massie has not announced whether he would seek a party nomination or run as an independent.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT THIS SITE -->
 <section id="about-site" style="background:rgba(255,255,255,0.025);">
   <div class="container">
@@ -1399,6 +1425,7 @@ body.banner-closed #top-banner { display: none; }
           <li><a href="#issues">Issues</a></li>
           <li><a href="#record">Voting Record</a></li>
           <li><a href="#donate">Official Donation Page</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#about-site">About This Site</a></li>
         </ul>
       </div>
