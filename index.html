@@ -785,6 +785,26 @@ body.banner-closed #top-banner { display: none; }
   text-transform: uppercase; color: var(--gold); text-decoration: none; opacity: 0.85;
 }
 .tl-link:hover { opacity: 1; text-decoration: underline; }
+
+/* ── Signup ───────────────────────────────────── */
+#join { background: var(--navy); }
+.join-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+.join-wrap > p { color: var(--muted); font-weight: 300; line-height: 1.8; margin-bottom: 1.5rem; }
+.signup-form { display: grid; gap: 0.75rem; text-align: left; }
+.signup-form input[type=text], .signup-form input[type=email], .signup-form input[type=tel] {
+  width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 2px; padding: 0.8rem 1rem; color: var(--white);
+  font-family: 'Barlow', sans-serif; font-size: 1.05rem;
+}
+.signup-form input::placeholder { color: rgba(255,255,255,0.55); }
+.signup-form label.consent { display: flex; gap: 0.6rem; font-size: 0.9rem; line-height: 1.5; color: rgba(255,255,255,0.75); font-weight: 300; }
+.signup-form label.consent input { margin-top: 0.25rem; flex-shrink: 0; }
+.signup-form .hp { position: absolute; left: -9999px; }
+.signup-form button { background: var(--red); color: var(--white); border: none; padding: 1rem 2rem;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; border-radius: 2px; }
+.signup-form button:hover { background: var(--red2); }
+#signup-status { min-height: 1.5rem; font-size: 1rem; color: var(--gold2); }
 </style>
 </head>
 <body>
@@ -1218,6 +1238,31 @@ body.banner-closed #top-banner { display: none; }
   </div>
 </section>
 
+<!-- SIGNUP -->
+<section id="join">
+  <div class="container">
+    <div class="join-wrap">
+      <div class="section-label reveal">Stay Informed</div>
+      <h2 class="section-title reveal reveal-delay-1">Join the Draft List</h2>
+      <p class="reveal reveal-delay-2">Get occasional updates from this unofficial supporter site: new developments on a possible 2028 run, and ways to help make the case. We will not sell or share your information.</p>
+      <form id="signup-form" class="signup-form reveal" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" novalidate>
+        <label class="sr-only" for="su-name">Name</label>
+        <input type="text" id="su-name" name="name" placeholder="Name" autocomplete="name"/>
+        <label class="sr-only" for="su-email">Email address</label>
+        <input type="email" id="su-email" name="email" placeholder="Email address" autocomplete="email" required/>
+        <label class="sr-only" for="su-phone">Mobile number (optional)</label>
+        <input type="tel" id="su-phone" name="phone" placeholder="Mobile number (optional, for text updates)" autocomplete="tel"/>
+        <label class="consent"><input type="checkbox" name="sms_consent" value="yes"/>
+          <span>Optional: I agree to receive text updates from this unofficial supporter site. Message and data rates may apply. Reply STOP to opt out.</span></label>
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+        <input type="hidden" name="_subject" value="New Draft Massie 2028 signup"/>
+        <button type="submit">Sign Up</button>
+        <div id="signup-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- DONATE -->
 <section id="donate">
   <div class="container">
@@ -1423,6 +1468,26 @@ document.querySelectorAll('#mobile-menu a').forEach(a => {
     document.body.style.overflow = '';
   });
 });
+
+/* Signup form (Formspree) */
+(function () {
+  const f = document.getElementById('signup-form');
+  if (!f) return;
+  const st = document.getElementById('signup-status');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = f.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.textContent = 'Please enter a valid email address.'; return; }
+    if (f.phone.value.trim() && !f.sms_consent.checked) { st.textContent = 'To get texts, please check the text-message consent box, or clear the phone field.'; return; }
+    if (f.action.includes('YOUR_FORM_ID')) { st.textContent = 'Signup is not configured yet.'; return; }
+    st.textContent = 'Sending…';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+      if (r.ok) { f.reset(); st.textContent = 'Thanks! You are on the list.'; }
+      else st.textContent = 'Something went wrong. Please try again later.';
+    } catch (err) { st.textContent = 'Network error. Please try again later.'; }
+  });
+})();
 </script>
 </body>
 </html>
