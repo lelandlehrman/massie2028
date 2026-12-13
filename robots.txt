@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://massie2028.us/sitemap.xml
+Sitemap: https://massie2028.now/sitemap.xml
